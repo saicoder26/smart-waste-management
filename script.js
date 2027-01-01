@@ -24,6 +24,8 @@ const browserHint = document.getElementById("browserHint");
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const lessonLength = 10;
+const answerReadyDelay = 700;
+const questionTransitionDelay = 200;
 
 const spellingWords = {
   easy: ["cat", "sun", "book", "fish", "tree", "milk", "green", "happy", "plant", "smile"],
@@ -203,7 +205,7 @@ function speakSequence(lines, onComplete, allowInactive) {
     utterance.lang = line.lang;
     const voice = selectVoice(line.lang);
     if (voice) utterance.voice = voice;
-    utterance.rate = 0.9;
+    utterance.rate = 1;
     utterance.pitch = 1.08;
     utterance.onend = () => {
       index += 1;
@@ -334,7 +336,7 @@ function startListening() {
     listeningForAnswer = true;
     setListening(true);
     setStatus("I’m listening. Say your answer out loud!", "");
-  }, 1200);
+  }, answerReadyDelay);
 }
 
 function renderAbacus(count) {
@@ -479,7 +481,7 @@ function checkAnswer(transcript) {
     handlingAnswer = false;
     if (answered >= lessonLength) finishClass();
     else {
-      retryTimer = window.setTimeout(askCurrentQuestion, 500);
+      retryTimer = window.setTimeout(askCurrentQuestion, questionTransitionDelay);
     }
   });
 }

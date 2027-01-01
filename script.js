@@ -180,8 +180,20 @@ function selectVoice(lang) {
   return voices.find(voice => voice.lang.toLowerCase().startsWith(languagePrefix)) || null;
 }
 
+function pauseRecognitionForSpeech() {
+  listeningForAnswer = false;
+  window.clearTimeout(answerArmTimer);
+  window.clearTimeout(recognitionRestartTimer);
+  setListening(false);
+  if (recognition && recognitionStarted) {
+    recognitionStarted = false;
+    recognition.abort();
+  }
+}
+
 function speakSequence(lines, onComplete, allowInactive) {
   const token = ++promptToken;
+  pauseRecognitionForSpeech();
   if (!("speechSynthesis" in window)) {
     document.body.classList.remove("is-speaking");
     onComplete();
@@ -241,11 +253,10 @@ function startListening() {
 
   if (!recognition) {
     recognition = new SpeechRecognition();
-    recognition.lang = topicSelect.value === "spelling" || topicSelect.value === "sentences" || languageSelect.value !== "te"
-      ? "en-US"
-      : "te-IN";
+    const englishAnswer = topicSelect.value === "spelling" || topicSelect.value === "sentences";
+    recognition.lang = languageSelect.value === "te" && !englishAnswer ? "te-IN" : "en-IN";
     recognition.continuous = true;
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.maxAlternatives = 3;
 
     recognition.onresult = event => {
@@ -254,6 +265,10 @@ function startListening() {
       const transcripts = Array.from(result).map(alternative => alternative.transcript);
       const studentAnswers = transcripts.filter(transcript => !isTeacherSpeech(transcript));
       if (studentAnswers.length === 0) return;
+      if (!result.isFinal) {
+        setStatus(`I hear: “${studentAnswers[0]}”`, "");
+        return;
+      }
       const answer = studentAnswers.find(candidate => isCorrect(candidate, currentQuestion)) || studentAnswers[0];
       window.clearTimeout(answerArmTimer);
       window.clearTimeout(recognitionRestartTimer);

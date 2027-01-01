@@ -1,124 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-	<title>Smart Waste Management System</title>
-
-	<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="A friendly voice-powered classroom for maths and English practice.">
+  <title>SMART AI TEACHER — Your voice-powered classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Smart AI Teacher home">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>smart<span class="brand-accent">class</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Your little learning corner</div>
+    </header>
 
-	<!-- Header -->
-	<header>
-		<h1>♻ Smart Waste Management System</h1>
-		<p>Keep Our City Clean and Green</p>
-	</header>
+    <main>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span>✦</span> LEARN OUT LOUD</div>
+          <h1 id="welcome-title">Big ideas start<br>with <span>your voice.</span></h1>
+          <p>Pick a subject and meet your friendly AI teacher. Listen, think, and answer out loud — you’ve got this!</p>
+          <div class="welcome-perks">
+            <span><span class="perk-check">✓</span> Just your voice</span>
+            <span><span class="perk-check">✓</span> Learn at your pace</span>
+          </div>
+        </div>
+        <div class="teacher-stage" aria-label="Your friendly robot teacher">
+          <div class="stage-spark spark-one">✦</div>
+          <div class="stage-spark spark-two">✧</div>
+          <div class="stage-spark spark-three">✦</div>
+          <div class="speech-bubble" id="teacherBubble">Hi there!<br>Ready to learn?</div>
+          <div class="robot" id="robot" aria-hidden="true">
+            <div class="antenna"><span></span></div>
+            <div class="robot-head">
+              <div class="robot-ear ear-left"></div>
+              <div class="robot-ear ear-right"></div>
+              <div class="robot-face">
+                <div class="robot-eyes"><i></i><i></i></div>
+                <div class="robot-cheeks"><i></i><i></i></div>
+                <div class="robot-smile"></div>
+              </div>
+            </div>
+            <div class="robot-neck"></div>
+            <div class="robot-body">
+              <div class="robot-badge">✦</div>
+              <div class="robot-arm arm-left"></div>
+              <div class="robot-arm arm-right"></div>
+            </div>
+            <div class="robot-shadow"></div>
+          </div>
+          <div class="stage-caption">Your AI learning buddy <span>♥</span></div>
+        </div>
+      </section>
 
-	<!-- Navigation -->
-	<nav>
-		<a href="#home">Home</a>
-		<a href="#complaint">Submit Complaint</a>
-		<a href="#reports">View Reports</a>
-	</nav>
+      <section class="classroom" aria-label="Classroom">
+        <div class="setup-card" id="setupCard">
+          <div class="card-heading">
+            <div>
+              <div class="eyebrow">LET’S SET UP YOUR CLASS</div>
+              <h2>What shall we learn?</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">✎</span>
+          </div>
 
-    <!-- Admin Dashboard -->
-<section id="dashboard">
+          <form id="classForm">
+            <label class="field-label" for="topic">Choose a topic</label>
+            <div class="select-wrap">
+              <select id="topic" name="topic">
+                <optgroup label="Maths">
+                  <option value="addition">➕ Addition</option>
+                  <option value="subtraction">➖ Subtraction</option>
+                  <option value="multiplication">✖️ Multiplication</option>
+                  <option value="division">➗ Division</option>
+                  <option value="abacus">🧮 Abacus</option>
+                  <option value="tables">📚 Tables (1 to 20)</option>
+                </optgroup>
+                <optgroup label="English">
+                  <option value="spelling">🔤 English spelling</option>
+                  <option value="sentences">📝 Sentence formation</option>
+                </optgroup>
+              </select>
+            </div>
 
-    <h2>Admin Dashboard</h2>
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="difficulty">Difficulty</label>
+                <div class="select-wrap">
+                  <select id="difficulty" name="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="language">Teacher language</label>
+                <div class="select-wrap">
+                  <select id="language" name="language">
+                    <option value="en">English</option>
+                    <option value="te">Telugu</option>
+                    <option value="bi">English + Telugu</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
-    <div class="dashboard-cards">
-
-        <div class="dashboard-card">
-            <h3 id="totalCount">0</h3>
-            <p>Total Complaints</p>
+            <div class="voice-note"><span class="voice-note-icon">🎙</span><span>Your microphone is your answer button. No typing needed!</span></div>
+            <button class="start-button" id="startButton" type="submit">
+              <span>Start class</span><span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="privacy-note">Your microphone stays active during class. Speech recognition uses your browser’s voice service.</p>
+          </form>
         </div>
 
-        <div class="dashboard-card">
-            <h3 id="pendingCount">0</h3>
-            <p>Pending Complaints</p>
+        <div class="lesson-card" id="lessonCard" hidden>
+          <div class="lesson-topline">
+            <span class="lesson-tag"><span class="live-dot"></span> LIVE CLASS</span>
+            <button class="text-button" id="endButton" type="button">End class <span aria-hidden="true">×</span></button>
+          </div>
+          <div class="lesson-progress">
+            <div class="progress-label"><span id="questionCount">Question 1 of 10</span><span id="progressPercent">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-topic" id="lessonTopic">ADDITION · MEDIUM</div>
+            <div class="question-text" id="questionText" aria-live="polite">Let’s get started!</div>
+            <div class="abacus-display" id="abacusDisplay" aria-label="Abacus visualization" hidden></div>
+            <div class="answer-status" id="answerStatus" role="status" aria-live="polite">
+              <span class="status-icon" id="statusIcon">✦</span>
+              <span id="statusText">Your teacher is getting ready…</span>
+            </div>
+            <div class="listening-indicator" id="listeningIndicator" hidden>
+              <span class="listening-bars"><i></i><i></i><i></i><i></i><i></i></span>
+              <span>Listening for your answer</span>
+            </div>
+            <button class="listen-again-button" id="retryButton" type="button" hidden>↻ Listen again</button>
+          </div>
+          <button class="start-button next-class-button" id="newClassButton" type="button" hidden>Start another class <span class="button-arrow">→</span></button>
         </div>
+      </section>
+      <p class="browser-hint" id="browserHint" role="status" aria-live="polite">Use Chrome or Edge over HTTPS or localhost, allow microphone access, and make sure your browser’s speech service can connect.</p>
+    </main>
 
-        <div class="dashboard-card">
-            <h3 id="resolvedCount">0</h3>
-            <p>Resolved Complaints</p>
-        </div>
-
-    </div>
-
-    <h3>Search Complaints</h3>
-
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="Search by name or location"
-    >
-
-</section>
-
-	<!-- Home Section -->
-	<section id="home">
-		<h2>Welcome to Smart Waste Management</h2>
-
-		<p>
-			Help us maintain a clean and healthy environment.
-			Report overflowing dustbins and uncollected garbage.
-		</p>
-	</section>
-
-	<!-- Complaint Section -->
-	<section id="complaint">
-
-		<h2>Submit Waste Complaint</h2>
-
-		<form id="complaintForm">
-
-			<label>Your Name</label>
-			<input type="text" id="name"
-				placeholder="Enter your name" required>
-
-			<label>Waste Location</label>
-			<input type="text" id="location"
-				placeholder="Enter waste location" required>
-
-			<label>Describe the Problem</label>
-			<textarea id="description"
-				placeholder="Describe the waste problem"
-				required></textarea>
-
-			<label>Upload Waste Photo</label>
-			<input type="file" id="photo"
-				accept="image/*">
-
-			<button type="submit">
-				Submit Complaint
-			</button>
-
-		</form>
-
-	</section>
-
-	<!-- Reports Section -->
-	<section id="reports">
-
-		<h2>Waste Complaint Reports</h2>
-
-		<div id="reportList">
-			<p>No complaints submitted yet.</p>
-		</div>
-
-	</section>
-
-	<!-- Footer -->
-	<footer>
-		<p>© 2026 Smart Waste Management System</p>
-		<p>Clean City | Green City | Healthy City</p>
-	</footer>
-
-	<script src="script.js"></script>
-
+    <footer><span>Made for curious minds</span><span class="footer-star">✦</span><span>One answer at a time</span></footer>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f8ff">
+  <meta name="theme-color" content="#f4f2ff">
   <meta name="description" content="A friendly voice-powered classroom for maths and English practice.">
   <title>SMART AI TEACHER — Your voice-powered classroom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,23 +16,36 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="Smart AI Teacher home">
         <span class="brand-icon" aria-hidden="true">✦</span>
-        <span>smart<span class="brand-accent">class</span></span>
+        <span>SMART <span class="brand-accent">AI</span> TEACHER</span>
       </a>
-      <div class="topbar-note"><span class="status-dot"></span> Your little learning corner</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#classroom">Lessons</a>
+      </nav>
+      <a class="nav-cta" href="#classroom">Start learning <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
-      <section class="welcome" aria-labelledby="welcome-title">
+      <section class="welcome" id="home" aria-labelledby="welcome-title">
         <div class="welcome-copy">
-          <div class="eyebrow"><span>✦</span> LEARN OUT LOUD</div>
-          <h1 id="welcome-title">Big ideas start<br>with <span>your voice.</span></h1>
-          <p>Pick a subject and meet your friendly AI teacher. Listen, think, and answer out loud — you’ve got this!</p>
+          <div class="eyebrow"><span>✦</span> A BRIGHTER WAY TO LEARN</div>
+          <h1 id="welcome-title">Learning feels<br>better <span>together.</span></h1>
+          <p>Meet your friendly AI teacher and explore maths and English at your own pace. Listen, think, and answer out loud.</p>
+          <div class="hero-actions">
+            <a class="hero-cta" href="#classroom">Start learning <span aria-hidden="true">→</span></a>
+            <a class="hero-secondary" href="#how-it-works"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
+          </div>
           <div class="welcome-perks">
-            <span><span class="perk-check">✓</span> Just your voice</span>
-            <span><span class="perk-check">✓</span> Learn at your pace</span>
+            <span><span class="perk-check">✓</span> Voice-powered practice</span>
+            <span><span class="perk-check">✓</span> Made for curious minds</span>
           </div>
         </div>
         <div class="teacher-stage" aria-label="Your friendly robot teacher">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="floating-note note-maths"><span>＋</span> Maths made fun</div>
+          <div class="floating-note note-voice"><span>♫</span> Learn out loud</div>
           <div class="stage-spark spark-one">✦</div>
           <div class="stage-spark spark-two">✧</div>
           <div class="stage-spark spark-three">✦</div>
@@ -60,7 +73,15 @@
         </div>
       </section>
 
-      <section class="classroom" aria-label="Classroom">
+      <section class="how-it-works" id="how-it-works" aria-label="How learning works">
+        <div class="step-item"><span class="step-number">01</span><span><strong>Choose a lesson</strong><small>Pick a topic, level, and language.</small></span></div>
+        <span class="step-divider" aria-hidden="true"></span>
+        <div class="step-item"><span class="step-number">02</span><span><strong>Listen and think</strong><small>Your teacher asks one question at a time.</small></span></div>
+        <span class="step-divider" aria-hidden="true"></span>
+        <div class="step-item"><span class="step-number">03</span><span><strong>Answer out loud</strong><small>Use your voice and learn as you go.</small></span></div>
+      </section>
+
+      <section class="classroom" id="classroom" aria-label="Classroom">
         <div class="setup-card" id="setupCard">
           <div class="card-heading">
             <div>

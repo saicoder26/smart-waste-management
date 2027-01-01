@@ -26,6 +26,7 @@ const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecogni
 const lessonLength = 10;
 const answerReadyDelay = 700;
 const questionTransitionDelay = 200;
+const interimAnswerDelay = 1400;
 
 const spellingWords = {
   easy: ["cat", "sun", "book", "fish", "tree", "milk", "green", "happy", "plant", "smile"],
@@ -69,6 +70,8 @@ let listeningForAnswer = false;
 let recognitionError = "";
 let answerArmTimer = null;
 let recognitionRestartTimer = null;
+let interimAnswerTimer = null;
+let latestTranscript = "";
 let answered = 0;
 let promptToken = 0;
 let retryTimer = null;
@@ -184,11 +187,9 @@ function pauseRecognitionForSpeech() {
   listeningForAnswer = false;
   window.clearTimeout(answerArmTimer);
   window.clearTimeout(recognitionRestartTimer);
+  window.clearTimeout(interimAnswerTimer);
+  latestTranscript = "";
   setListening(false);
-  if (recognition && recognitionStarted) {
-    recognitionStarted = false;
-    recognition.abort();
-  }
 }
 
 function speakSequence(lines, onComplete, allowInactive) {
@@ -265,17 +266,19 @@ function startListening() {
       const transcripts = Array.from(result).map(alternative => alternative.transcript);
       const studentAnswers = transcripts.filter(transcript => !isTeacherSpeech(transcript));
       if (studentAnswers.length === 0) return;
-      if (!result.isFinal) {
-        setStatus(`I hear: “${studentAnswers[0]}”`, "");
-        return;
+      latestTranscript = studentAnswers.find(candidate => isCorrect(candidate, currentQuestion)) || studentAnswers[0];
+      setStatus(`I hear: “${latestTranscript}”`, "");
+      window.clearTimeout(interimAnswerTimer);
+
+      if (result.isFinal) {
+        submitRecognizedAnswer(latestTranscript);
+      } else {
+        interimAnswerTimer = window.setTimeout(() => {
+          if (listeningForAnswer && !handlingAnswer && latestTranscript) {
+            submitRecognizedAnswer(latestTranscript);
+          }
+        }, interimAnswerDelay);
       }
-      const answer = studentAnswers.find(candidate => isCorrect(candidate, currentQuestion)) || studentAnswers[0];
-      window.clearTimeout(answerArmTimer);
-      window.clearTimeout(recognitionRestartTimer);
-      listeningForAnswer = false;
-      handlingAnswer = true;
-      setListening(false);
-      checkAnswer(answer);
     };
 
     recognition.onerror = event => {
@@ -352,6 +355,18 @@ function startListening() {
     setListening(true);
     setStatus("I’m listening. Say your answer out loud!", "");
   }, answerReadyDelay);
+}
+
+function submitRecognizedAnswer(transcript) {
+  if (!active || !listeningForAnswer || handlingAnswer || !transcript) return;
+  window.clearTimeout(answerArmTimer);
+  window.clearTimeout(recognitionRestartTimer);
+  window.clearTimeout(interimAnswerTimer);
+  latestTranscript = "";
+  listeningForAnswer = false;
+  handlingAnswer = true;
+  setListening(false);
+  checkAnswer(transcript);
 }
 
 function renderAbacus(count) {

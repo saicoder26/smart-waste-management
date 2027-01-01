@@ -2,6 +2,8 @@
 
 A static, voice-led classroom for practising maths and English. Choose a topic, difficulty, and teacher language, then answer each question aloud.
 
+The classroom-themed home screen features a cartoon teacher, a switch to the robot teacher, and a light/dark appearance toggle.
+
 ## Run locally
 
 Serve the repository with a local static server (for example, VS Code Live Server) and open its `http://localhost` URL; do not rely on opening the file directly for voice access. Allow microphone permission and use a browser with Web Speech API support (for example, Chrome or Edge). The microphone remains active during a class so recognition can continue between questions. Speech recognition may require an internet connection and uses the browser's speech service.

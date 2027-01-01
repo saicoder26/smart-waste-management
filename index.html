@@ -23,15 +23,20 @@
         <a href="#how-it-works">How it works</a>
         <a href="#classroom">Lessons</a>
       </nav>
-      <a class="nav-cta" href="#classroom">Start learning <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <button class="appearance-toggle" id="appearanceToggle" type="button" aria-label="Switch to dark appearance" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Night</span>
+        </button>
+        <a class="nav-cta" href="#classroom">Start learning <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
 
     <main>
       <section class="welcome" id="home" aria-labelledby="welcome-title">
         <div class="welcome-copy">
-          <div class="eyebrow"><span>✦</span> A BRIGHTER WAY TO LEARN</div>
-          <h1 id="welcome-title">Learning feels<br>better <span>together.</span></h1>
-          <p>Meet your friendly AI teacher and explore maths and English at your own pace. Listen, think, and answer out loud.</p>
+          <div class="eyebrow"><span>✦</span> YOUR CLASSROOM ADVENTURE STARTS HERE</div>
+          <h1 id="welcome-title">Welcome to<br>your <span>learning world!</span></h1>
+          <p>Meet your friendly AI teacher and explore maths and English through a playful world of questions, stories, and discoveries.</p>
           <div class="hero-actions">
             <a class="hero-cta" href="#classroom">Start learning <span aria-hidden="true">→</span></a>
             <a class="hero-secondary" href="#how-it-works"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
@@ -41,7 +46,7 @@
             <span><span class="perk-check">✓</span> Made for curious minds</span>
           </div>
         </div>
-        <div class="teacher-stage" aria-label="Your friendly robot teacher">
+        <div class="teacher-stage" aria-label="Your friendly AI teacher">
           <div class="hero-orbit orbit-one"></div>
           <div class="hero-orbit orbit-two"></div>
           <div class="floating-note note-maths"><span>＋</span> Maths made fun</div>
@@ -49,8 +54,38 @@
           <div class="stage-spark spark-one">✦</div>
           <div class="stage-spark spark-two">✧</div>
           <div class="stage-spark spark-three">✦</div>
-          <div class="speech-bubble" id="teacherBubble">Hi there!<br>Ready to learn?</div>
-          <div class="robot" id="robot" aria-hidden="true">
+          <div class="speech-bubble" id="teacherBubble">Hello, explorer!<br>Ready to learn?</div>
+          <div class="human-teacher" id="humanTeacher" aria-hidden="true">
+            <svg viewBox="0 0 260 290" role="presentation">
+              <ellipse class="character-ground" cx="130" cy="275" rx="76" ry="11"/>
+              <path class="teacher-hair-back" d="M66 103c-8-45 19-78 64-78 47 0 72 33 65 82l-10 57H75z"/>
+              <path class="teacher-neck" d="M108 151h44v42h-44z"/>
+              <path class="teacher-body" d="M88 180c-26 8-41 28-48 59l-12 30h204l-12-30c-7-31-22-51-48-59l-20 22-21-19-22 19z"/>
+              <path class="teacher-collar" d="m105 181 25 21-19 27-22-35zm50 0-25 21 19 27 22-35z"/>
+              <path class="teacher-arm teacher-arm-left" d="M56 207c-17 13-27 30-28 50l22 4c8-17 17-28 29-37z"/>
+              <path class="teacher-arm teacher-arm-right" d="M202 202c16-16 21-33 18-51l-21 2c-2 12-9 22-22 31z"/>
+              <path class="teacher-hand" d="M218 154c-4-10-2-22 1-30 2-6 7-5 8 0l1 11c3-10 7-18 12-16 4 2-2 15-3 20 7-10 13-8 12-3-3 10-11 20-20 27z"/>
+              <path class="teacher-hand" d="M25 251c-4 3-6 8-5 12 1 4 5 5 9 2l9-8z"/>
+              <rect class="teacher-book" x="35" y="221" width="38" height="31" rx="4" transform="rotate(-12 35 221)"/>
+              <path class="teacher-book-line" d="m52 223 4 28"/>
+              <ellipse class="teacher-ear" cx="77" cy="116" rx="12" ry="18"/>
+              <ellipse class="teacher-ear" cx="183" cy="116" rx="12" ry="18"/>
+              <ellipse class="teacher-face" cx="130" cy="112" rx="54" ry="68"/>
+              <path class="teacher-hair-front" d="M76 104c-2-42 17-69 53-69 34 0 55 24 55 61-16-5-26-18-32-31-15 17-42 25-76 25z"/>
+              <path class="teacher-hair-front" d="M77 91c-17-24-9-52 5-65 3 19 2 28-2 37m101 20c14-20 11-42 2-57-2 17-5 25-11 33"/>
+              <path class="teacher-glasses" d="M91 109h31m17 0h30"/>
+              <circle class="teacher-glasses" cx="106" cy="112" r="13"/>
+              <circle class="teacher-glasses" cx="145" cy="112" r="13"/>
+              <ellipse class="teacher-eye" cx="107" cy="114" rx="3" ry="4"/>
+              <ellipse class="teacher-eye" cx="144" cy="114" rx="3" ry="4"/>
+              <path class="teacher-nose" d="M127 119c-2 8-5 13-2 15 2 2 5 2 7 0"/>
+              <path class="teacher-smile" d="M115 145c9 9 22 9 31 0"/>
+              <circle class="teacher-cheek" cx="91" cy="136" r="7"/>
+              <circle class="teacher-cheek" cx="168" cy="136" r="7"/>
+              <path class="teacher-hair-clip" d="m164 53 7-11 7 11 11 3-11 5-7 11-7-11-11-5z"/>
+            </svg>
+          </div>
+          <div class="robot" id="robot" aria-hidden="true" hidden>
             <div class="antenna"><span></span></div>
             <div class="robot-head">
               <div class="robot-ear ear-left"></div>
@@ -69,6 +104,7 @@
             </div>
             <div class="robot-shadow"></div>
           </div>
+          <button class="character-toggle" id="characterToggle" type="button" aria-pressed="false">Meet Robo <span aria-hidden="true">↗</span></button>
           <div class="stage-caption">Your AI learning buddy <span>♥</span></div>
         </div>
       </section>

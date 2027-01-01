@@ -20,6 +20,9 @@ const newClassButton = document.getElementById("newClassButton");
 const startButton = document.getElementById("startButton");
 const teacherBubble = document.getElementById("teacherBubble");
 const robot = document.getElementById("robot");
+const humanTeacher = document.getElementById("humanTeacher");
+const appearanceToggle = document.getElementById("appearanceToggle");
+const characterToggle = document.getElementById("characterToggle");
 const browserHint = document.getElementById("browserHint");
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -63,6 +66,7 @@ const letterNames = {
 };
 
 let active = false;
+let showingRobot = false;
 let currentQuestion = null;
 let recognition = null;
 let recognitionStarted = false;
@@ -174,6 +178,30 @@ function setStatus(message, kind) {
   if (kind) answerStatus.classList.add(`is-${kind}`);
   statusIcon.textContent = kind === "correct" ? "✓" : kind === "wrong" ? "↻" : kind === "error" ? "!" : "✦";
   statusText.textContent = message;
+}
+
+function setTeacherCharacter(useRobot) {
+  showingRobot = useRobot;
+  robot.hidden = !useRobot;
+  humanTeacher.hidden = useRobot;
+  characterToggle.setAttribute("aria-pressed", String(useRobot));
+  characterToggle.innerHTML = useRobot
+    ? 'Meet teacher <span aria-hidden="true">↗</span>'
+    : 'Meet Robo <span aria-hidden="true">↗</span>';
+  document.querySelector(".teacher-stage").setAttribute(
+    "aria-label",
+    useRobot ? "Your friendly robot teacher" : "Your friendly cartoon AI teacher"
+  );
+}
+
+function toggleAppearance() {
+  const isDark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  appearanceToggle.setAttribute("aria-pressed", String(isDark));
+  appearanceToggle.setAttribute("aria-label", isDark ? "Switch to light appearance" : "Switch to dark appearance");
+  appearanceToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+  appearanceToggle.querySelector(".theme-label").textContent = isDark ? "Day" : "Night";
+  document.querySelector('meta[name="theme-color"]').content = isDark ? "#17162a" : "#f4f2ff";
 }
 
 function selectVoice(lang) {
@@ -565,8 +593,7 @@ function resetClass() {
   setupCard.hidden = false;
   newClassButton.hidden = true;
   endButton.hidden = false;
-  robot.classList.remove("is-listening");
-  teacherBubble.textContent = "Hi there! Ready to learn?";
+  teacherBubble.textContent = "Hello, explorer! Ready to learn?";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -625,6 +652,8 @@ classForm.addEventListener("submit", async event => {
 
 endButton.addEventListener("click", resetClass);
 newClassButton.addEventListener("click", resetClass);
+appearanceToggle.addEventListener("click", toggleAppearance);
+characterToggle.addEventListener("click", () => setTeacherCharacter(!showingRobot));
 retryButton.addEventListener("click", () => {
   if (!active || !currentQuestion) return;
   retryButton.hidden = true;

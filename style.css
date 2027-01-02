@@ -203,7 +203,7 @@ body.is-listening .robot-arm.arm-right { animation: wave .5s ease-in-out infinit
 .welcome::before, .welcome::after { position: absolute; border-radius: 50%; content: ""; pointer-events: none; }
 .welcome::before { top: -165px; right: 18%; width: 340px; height: 340px; border: 1px solid rgba(255,255,255,.62); box-shadow: 0 0 0 28px rgba(255,255,255,.16), 0 0 0 56px rgba(255,255,255,.12); }
 .welcome::after { right: -80px; bottom: -180px; width: 390px; height: 390px; background: radial-gradient(circle, rgba(255,255,255,.68), rgba(255,255,255,0) 68%); }
-.welcome-copy { position: relative; z-index: 1; align-self: center; padding: 4px 0 10px; animation: hero-rise .7s both; }
+.welcome-copy { position: relative; z-index: 1; align-self: center; padding: 4px 0 10px; }
 .eyebrow { color: #7665df; }
 .welcome .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid rgba(118,101,223,.12); border-radius: 30px; background: rgba(255,255,255,.62); font-size: 9px; letter-spacing: 1.3px; }
 .welcome h1 { margin: 21px 0 14px; color: #25274f; font-size: clamp(44px, 5vw, 62px); line-height: 1.04; letter-spacing: -2.5px; }
@@ -218,7 +218,7 @@ body.is-listening .robot-arm.arm-right { animation: wave .5s ease-in-out infinit
 .play-icon { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(109,92,232,.16); border-radius: 50%; background: rgba(255,255,255,.72); color: var(--purple); font-size: 8px; }
 .welcome-perks { gap: 20px; color: #6f7591; font-size: 10px; }
 .perk-check { background: #dcf5e9; }
-.teacher-stage { z-index: 1; height: 348px; align-self: center; align-items: flex-end; animation: hero-fade .9s .12s both; }
+.teacher-stage { z-index: 1; height: 348px; align-self: center; align-items: flex-end; }
 .robot { z-index: 1; transform: scale(1.05); }
 .hero-orbit { position: absolute; top: 50%; left: 50%; border: 1px solid rgba(128,108,240,.12); border-radius: 50%; transform: translate(-50%, -50%); }
 .orbit-one { width: 285px; height: 285px; }
@@ -245,8 +245,6 @@ body.is-listening .robot-arm.arm-right { animation: wave .5s ease-in-out infinit
 #how-it-works { scroll-margin-top: 20px; }
 .nav-cta:focus-visible, .primary-nav a:focus-visible, .hero-cta:focus-visible, .hero-secondary:focus-visible { outline: 3px solid #bcb3ff; outline-offset: 4px; }
 
-@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes note-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes orbit-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
 

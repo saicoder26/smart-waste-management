@@ -2,7 +2,8 @@
 
 A static, voice-led classroom for practising maths and English. Choose a topic, difficulty, and teacher language, then answer each question aloud.
 
-The classroom-themed home screen features a cartoon teacher, a switch to the robot teacher, and a light/dark appearance toggle.
+The cosmic-classroom home screen features a cartoon teacher, a switch to the robot teacher, and a light/dark appearance toggle.
+Telugu lessons use Telugu prompts and number words. Clear Telugu speech also depends on a Telugu text-to-speech voice being installed in the browser or device.
 
 ## Run locally
 

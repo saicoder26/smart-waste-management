@@ -55,8 +55,15 @@ const teluguNumberWords = {
   "ఐదు": 5, "ఆరు": 6, "ఏడు": 7, "ఎనిమిది": 8, "తొమ్మిది": 9, "పది": 10,
   "పదకొండు": 11, "పన్నెండు": 12, "పదమూడు": 13, "పద్నాలుగు": 14, "పదిహేను": 15,
   "పదహారు": 16, "పదిహేడు": 17, "పద్దెనిమిది": 18, "పంతొమ్మిది": 19, "ఇరవై": 20,
-  "ముప్పై": 30, "నలభై": 40, "యాభై": 50, "అరవై": 60, "డెబ్బై": 70, "ఎనభై": 80, "తొంభై": 90
+  "ముప్పై": 30, "నలభై": 40, "యాభై": 50, "అరవై": 60, "డెబ్బై": 70, "ఎనభై": 80,
+  "తొంభై": 90, "వంద": 100, "వందల": 100, "నూట": 100
 };
+
+const teluguUnits = [
+  "సున్నా", "ఒకటి", "రెండు", "మూడు", "నాలుగు", "ఐదు", "ఆరు", "ఏడు", "ఎనిమిది", "తొమ్మిది",
+  "పది", "పదకొండు", "పన్నెండు", "పదమూడు", "పద్నాలుగు", "పదిహేను", "పదహారు", "పదిహేడు", "పద్దెనిమిది", "పంతొమ్మిది"
+];
+const teluguTens = ["", "", "ఇరవై", "ముప్పై", "నలభై", "యాభై", "అరవై", "డెబ్బై", "ఎనభై", "తొంభై"];
 
 const letterNames = {
   ay: "a", bee: "b", be: "b", see: "c", sea: "c", cee: "c", dee: "d", eee: "e", ef: "f",
@@ -102,6 +109,22 @@ function getDifficultyRange() {
   }[difficultySelect.value];
 }
 
+function numberInTelugu(value) {
+  if (!Number.isInteger(value) || value < 0 || value > 999) return String(value);
+  if (value < 20) return teluguUnits[value];
+  if (value < 100) {
+    const tens = teluguTens[Math.floor(value / 10)];
+    const units = value % 10;
+    return units ? `${tens} ${teluguUnits[units]}` : tens;
+  }
+
+  const hundreds = Math.floor(value / 100);
+  const remainder = value % 100;
+  const hundredText = hundreds === 1 ? "నూట" : `${teluguUnits[hundreds]} వందల`;
+  if (remainder) return `${hundredText} ${numberInTelugu(remainder)}`;
+  return hundreds === 1 ? "వంద" : `${teluguUnits[hundreds]} వందలు`;
+}
+
 function makeQuestion() {
   const topic = topicSelect.value;
   const difficulty = difficultySelect.value;
@@ -117,35 +140,35 @@ function makeQuestion() {
     second = randomInt(1, range.max);
     answer = first + second;
     prompt = `What is ${first} plus ${second}?`;
-    teluguPrompt = `${first} కలిపి ${second} ఎంత?`;
+    teluguPrompt = `${numberInTelugu(first)} కు ${numberInTelugu(second)} కలిపితే ఎంత?`;
   } else if (topic === "subtraction") {
     first = randomInt(1, range.max);
     second = randomInt(1, first);
     answer = first - second;
     prompt = `What is ${first} minus ${second}?`;
-    teluguPrompt = `${first} లో నుంచి ${second} తీసేస్తే ఎంత?`;
+    teluguPrompt = `${numberInTelugu(first)} లో నుంచి ${numberInTelugu(second)} తీసేస్తే ఎంత?`;
   } else if (topic === "multiplication") {
     first = randomInt(2, difficulty === "easy" ? 5 : difficulty === "medium" ? 10 : 20);
     second = randomInt(2, difficulty === "easy" ? 5 : difficulty === "medium" ? 10 : 20);
     answer = first * second;
     prompt = `What is ${first} times ${second}?`;
-    teluguPrompt = `${first} గుణకారం ${second} ఎంత?`;
+    teluguPrompt = `${numberInTelugu(first)} సార్లు ${numberInTelugu(second)} అంటే ఎంత?`;
   } else if (topic === "division") {
     second = randomInt(2, difficulty === "easy" ? 5 : difficulty === "medium" ? 10 : 12);
     answer = randomInt(2, difficulty === "hard" ? 20 : 12);
     first = second * answer;
     prompt = `What is ${first} divided by ${second}?`;
-    teluguPrompt = `${first} ను ${second} తో భాగిస్తే ఎంత?`;
+    teluguPrompt = `${numberInTelugu(first)} ను ${numberInTelugu(second)} తో భాగిస్తే ఫలితం ఎంత?`;
   } else if (topic === "tables") {
     first = randomInt(1, 20);
     second = randomInt(1, range.table);
     answer = first * second;
     prompt = `In the ${first} times table, what is ${first} times ${second}?`;
-    teluguPrompt = `${first} గుణకార పట్టికలో ${first} గుణకారం ${second} ఎంత?`;
+    teluguPrompt = `${numberInTelugu(first)} గుణకార పట్టికలో, ${numberInTelugu(first)} సార్లు ${numberInTelugu(second)} అంటే ఎంత?`;
   } else if (topic === "abacus") {
     answer = randomInt(1, range.abacus);
     prompt = "Look at the abacus. How many beads can you count?";
-    teluguPrompt = "అబాకస్‌లో ఎన్ని పూసలు ఉన్నాయి?";
+    teluguPrompt = "లెక్కల పలకపై ఉన్న పూసలు ఎన్ని?";
   } else if (topic === "spelling") {
     answer = spellingWords[difficulty][randomInt(0, spellingWords[difficulty].length - 1)];
     prompt = `Spell the word ${answer}. Say the letters aloud.`;
@@ -208,6 +231,11 @@ function selectVoice(lang) {
   if (!("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   const languagePrefix = lang.toLowerCase().split("-")[0];
+  if (languagePrefix === "te") {
+    return voices.find(voice => voice.lang.toLowerCase() === "te-in") ||
+      voices.find(voice => voice.lang.toLowerCase().startsWith("te")) ||
+      null;
+  }
   return voices.find(voice => voice.lang.toLowerCase().startsWith(languagePrefix)) || null;
 }
 
@@ -246,8 +274,15 @@ function speakSequence(lines, onComplete, allowInactive) {
     utterance.lang = line.lang;
     const voice = selectVoice(line.lang);
     if (voice) utterance.voice = voice;
-    utterance.rate = 1;
-    utterance.pitch = 1.08;
+    const isTelugu = line.lang.toLowerCase().startsWith("te");
+    utterance.rate = isTelugu ? 0.84 : 1;
+    utterance.pitch = isTelugu ? 1 : 1.08;
+    if (isTelugu && !voice) {
+      browserHint.textContent = "No Telugu text-to-speech voice is available in this browser. Add a Telugu voice in Chrome or your device’s speech settings for clearer pronunciation.";
+      browserHint.classList.add("is-warning");
+    } else if (isTelugu && voice) {
+      browserHint.classList.remove("is-warning");
+    }
     utterance.onend = () => {
       index += 1;
       speakNext();
@@ -486,7 +521,7 @@ function spokenNumber(text) {
     } else if (Object.prototype.hasOwnProperty.call(teluguNumberWords, token)) {
       const value = teluguNumberWords[token];
       found = true;
-      if (value >= 20) current += value;
+      if (value === 100) current = (current || 1) * 100;
       else current += value;
     } else if (token === "score" || token === "answer" || token === "is" || token === "equals") {
       continue;
@@ -515,7 +550,10 @@ function isCorrect(transcript, question) {
 
 function feedbackLines(correctAnswer) {
   const english = correctAnswer ? ["Brilliant! That’s right."] : [`Nice try! The answer was ${currentQuestion.answer}.`];
-  const telugu = correctAnswer ? ["చాలా బాగుంది! సరైన సమాధానం."] : [`మంచి ప్రయత్నం! సరైన సమాధానం ${currentQuestion.answer}.`];
+  const spokenAnswer = typeof currentQuestion.answer === "number"
+    ? numberInTelugu(currentQuestion.answer)
+    : currentQuestion.answer;
+  const telugu = correctAnswer ? ["చాలా బాగుంది! సరైన సమాధానం."] : [`మంచి ప్రయత్నం! సరైన సమాధానం ${spokenAnswer}.`];
   if (languageSelect.value === "te") return [{ text: telugu[0], lang: "te-IN" }];
   if (languageSelect.value === "bi") {
     return [{ text: english[0], lang: "en-US" }, { text: telugu[0], lang: "te-IN" }];

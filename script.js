@@ -38,10 +38,36 @@ const spellingWords = {
 };
 
 const sentenceSets = {
-  easy: ["The sun is bright.", "I like my book.", "Birds can fly high.", "We play in the park.", "My dog is very kind."],
-  medium: ["The little bird sang a happy song.", "We learn something new every day.", "My sister planted flowers in the garden.", "The bright moon shone over the quiet lake.", "Our class visited the library after lunch."],
-  hard: ["Curious students discover new ideas by asking thoughtful questions.", "The tiny seed grew into a beautiful flower after the spring rain.", "Working together helps our community become a kinder place.", "A good story can take your imagination on a wonderful journey.", "The scientist carefully recorded each result in her notebook."]
+  easy: ["The sun is bright.", "I like my book.", "Birds can fly high.", "We play in the park.", "My dog is very kind.", "The red ball rolled under the table.", "My friend has a yellow kite.", "We eat apples after school.", "A small fish swims in the pond.", "I can see stars at night."],
+  medium: ["The little bird sang a happy song.", "We learn something new every day.", "My sister planted flowers in the garden.", "The bright moon shone over the quiet lake.", "Our class visited the library after lunch.", "Fresh snow covered the quiet garden overnight.", "Our teacher read an exciting story to the class.", "Several butterflies landed on the purple flowers.", "The friendly puppy followed us all the way home.", "We packed sandwiches before our afternoon trip."],
+  hard: ["Curious students discover new ideas by asking thoughtful questions.", "The tiny seed grew into a beautiful flower after the spring rain.", "Working together helps our community become a kinder place.", "A good story can take your imagination on a wonderful journey.", "The scientist carefully recorded each result in her notebook.", "Although the rain had stopped, tiny drops still sparkled on every leaf.", "Careful planning helped the team finish the science project before Friday.", "Whenever we share ideas, we discover new ways to solve problems.", "The young astronomer recorded the planet’s movement in her notebook.", "Because the path was muddy, the hikers walked slowly toward the bridge."]
 };
+
+const abacusPrompts = [
+  "Look at the abacus. How many beads can you count?",
+  "Count the beads. How many are there?",
+  "How many beads do you see on the abacus?",
+  "Tell me the total number of beads.",
+  "Can you count all the beads?",
+  "How many beads are shown on the counting frame?",
+  "Count each bead and tell me the total.",
+  "How many beads are on the board?",
+  "Look closely. What is the bead total?",
+  "How many beads can you see altogether?"
+];
+
+const teluguAbacusPrompts = [
+  "లెక్కల పలకపై ఉన్న పూసలు ఎన్ని?",
+  "పలకలోని పూసలను లెక్కించి చెప్పండి.",
+  "ఇక్కడ మొత్తం ఎన్ని పూసలు కనిపిస్తున్నాయి?",
+  "ఈ లెక్కల పలకలో పూసల సంఖ్య ఎంత?",
+  "పూసలన్నీ కలిపి ఎన్ని ఉన్నాయి?",
+  "కనిపిస్తున్న పూసలను లెక్కించండి. ఎన్ని?",
+  "ఈ పలకపై ఎన్ని పూసలున్నాయి?",
+  "పూసలను ఒక్కొక్కటిగా లెక్కిస్తే మొత్తం ఎంత?",
+  "లెక్కల పలకలోని పూసలు ఎన్ని ఉన్నాయో చెప్పండి.",
+  "మొత్తం పూసల సంఖ్యను చెప్పండి."
+];
 
 const numberWords = {
   zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
@@ -87,6 +113,9 @@ let answered = 0;
 let promptToken = 0;
 let retryTimer = null;
 let handlingAnswer = false;
+let askedQuestionKeys = new Set();
+let abacusPromptDeck = [];
+let teluguAbacusPromptDeck = [];
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -103,7 +132,7 @@ function shuffle(items) {
 
 function getDifficultyRange() {
   return {
-    easy: { max: 10, table: 5, abacus: 9 },
+    easy: { max: 10, table: 5, abacus: 10 },
     medium: { max: 20, table: 10, abacus: 15 },
     hard: { max: 50, table: 20, abacus: 20 }
   }[difficultySelect.value];
@@ -167,8 +196,8 @@ function makeQuestion() {
     teluguPrompt = `${numberInTelugu(first)} గుణకార పట్టికలో, ${numberInTelugu(first)} సార్లు ${numberInTelugu(second)} అంటే ఎంత?`;
   } else if (topic === "abacus") {
     answer = randomInt(1, range.abacus);
-    prompt = "Look at the abacus. How many beads can you count?";
-    teluguPrompt = "లెక్కల పలకపై ఉన్న పూసలు ఎన్ని?";
+    prompt = "";
+    teluguPrompt = "";
   } else if (topic === "spelling") {
     answer = spellingWords[difficulty][randomInt(0, spellingWords[difficulty].length - 1)];
     prompt = `Spell the word ${answer}. Say the letters aloud.`;
@@ -182,7 +211,35 @@ function makeQuestion() {
     teluguPrompt = `ఈ పదాలను సరైన క్రమంలో చెప్పి ఇంగ్లీష్ వాక్యం చేయండి: ${scrambledWords}.`;
   }
 
-  return { topic, answer, prompt, teluguPrompt };
+  let key;
+  if (topic === "addition" || topic === "multiplication") {
+    key = `${topic}:${Math.min(first, second)}:${Math.max(first, second)}`;
+  } else if (topic === "subtraction" || topic === "division" || topic === "tables") {
+    key = `${topic}:${first}:${second}`;
+  } else {
+    key = `${topic}:${answer}`;
+  }
+  return { topic, answer, prompt, teluguPrompt, key };
+}
+
+function makeUniqueQuestion() {
+  for (let attempt = 0; attempt < 1000; attempt += 1) {
+    const question = makeQuestion();
+    if (askedQuestionKeys.has(question.key)) continue;
+    askedQuestionKeys.add(question.key);
+    if (question.topic === "abacus") {
+      question.prompt = abacusPromptDeck.pop();
+      question.teluguPrompt = teluguAbacusPromptDeck.pop();
+    }
+    return question;
+  }
+  return null;
+}
+
+function resetQuestionHistory() {
+  askedQuestionKeys.clear();
+  abacusPromptDeck = shuffle(abacusPrompts);
+  teluguAbacusPromptDeck = shuffle(teluguAbacusPrompts);
 }
 
 function getPrompts(question) {
@@ -469,7 +526,13 @@ function askCurrentQuestion() {
     return;
   }
 
-  currentQuestion = makeQuestion();
+  currentQuestion = makeUniqueQuestion();
+  if (!currentQuestion) {
+    active = false;
+    setStatus("I couldn’t make a new question. Please end class and start again.", "error");
+    teacherBubble.textContent = "Let’s try a new class.";
+    return;
+  }
   retryButton.hidden = true;
   questionText.textContent = languageSelect.value === "te"
     ? currentQuestion.teluguPrompt
@@ -610,6 +673,7 @@ function finishClass() {
 
 function resetClass() {
   active = false;
+  resetQuestionHistory();
   handlingAnswer = false;
   listeningForAnswer = false;
   recognitionStarted = false;
@@ -676,6 +740,7 @@ classForm.addEventListener("submit", async event => {
   startButton.disabled = false;
   startButton.querySelector("span").textContent = "Start class";
   answered = 0;
+  resetQuestionHistory();
   active = true;
   setupCard.hidden = true;
   lessonCard.hidden = false;
